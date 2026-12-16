@@ -998,16 +998,54 @@ function cleanSvg(str){
   return new XMLSerializer().serializeToString(root);
 }
 const LOCALW = [
-  [/pizza/, '🍕', 'head'], [/pirata/, '🏴‍☠️', 'head'], [/casco|astronauta/, '⛑️', 'head'], [/estrella/, '⭐', 'head'], [/lazo|mo[ñn]o/, '🎀', 'head'],
-  [/gafas|lentes/, '👓', 'face'], [/bigote/, '🥸', 'face'], [/m[áa]scara|antifaz/, '🎭', 'face'],
-  [/paraguas|sombrilla/, '☂️', 'hand'], [/flor|ramo/, '💐', 'hand'], [/libro/, '📖', 'hand'], [/cohete/, '🚀', 'hand'], [/varita|mago|bruja/, '🪄', 'hand'],
-  [/bufanda/, '🧣', 'hand'], [/guante/, '🧤', 'hand'], [/violin|viol[íi]n/, '🎻', 'hand'], [/trompeta/, '🎺', 'hand'], [/tambor/, '🥁', 'hand'],
-  [/pelota|bal[óo]n/, '⚽', 'hand'], [/diamante|joya|anillo/, '💎', 'hand'], [/rayo/, '⚡', 'hand'], [/coraz[óo]n/, '💖', 'hand'], [/tarta|pastel/, '🎂', 'hand']
+  [/gafas de sol|gafas oscuras/, '🕶️', 'face'], [/gafas|lentes|monocl/, '👓', 'face'], [/mochila|cartera|bolso|maleta/, '🎒', 'hand'],
+  // cabeza
+  [/corona|reina|rey\b/, '👑', 'head'], [/princesa|tiara/, '👸', 'head'], [/pirata/, '🏴‍☠️', 'head'], [/sombrero de copa|chistera/, '🎩', 'head'], [/mago|bruja|hechicer/, '🧙', 'head'],
+  [/gorra|visera/, '🧢', 'head'], [/gorro|bonete|birrete|graduaci/, '🎓', 'head'], [/sombrero|boina/, '👒', 'head'], [/casco|astronauta|bombero|obrero/, '⛑️', 'head'], [/orejas de conejo|conejo|conejit/, '🐰', 'head'],
+  [/orejas de gato|gato|gatit/, '🐱', 'head'], [/unicornio/, '🦄', 'head'], [/payaso|nariz roja/, '🤡', 'head'], [/fantasma/, '👻', 'head'], [/lazo|moño|diadema|pasador/, '🎀', 'head'],
+  [/flores en el pelo|guirnalda|corona de flores/, '🌸', 'head'], [/pizza/, '🍕', 'head'], [/helado/, '🍦', 'head'], [/fresa/, '🍓', 'head'], [/sandia/, '🍉', 'head'], [/cereza/, '🍒', 'head'],
+  [/pajaro|pajarito|nido/, '🐦', 'head'], [/mariposa/, '🦋', 'head'], [/abeja/, '🐝', 'head'], [/nube/, '☁️', 'head'], [/arcoiris/, '🌈', 'head'], [/sol\b/, '☀️', 'head'], [/luna/, '🌙', 'head'],
+  [/estrella|estrellita/, '⭐', 'head'], [/copo de nieve|nieve/, '❄️', 'head'], [/navidad|papa noel|santa/, '🎅', 'head'], [/gorro de lana|invierno/, '🧶', 'head'], [/alien|extraterrestre|marciano/, '👽', 'head'],
+  [/robot/, '🤖', 'head'], [/dinosaurio|dino\b/, '🦖', 'head'], [/dragon/, '🐲', 'head'], [/sirena/, '🧜', 'head'], [/hada/, '🧚', 'head'], [/vikingo/, '⚔️', 'head'], [/cocinero|chef|cocina/, '👨‍🍳', 'head'],
+  [/calabaza|halloween/, '🎃', 'head'], [/seta|champi/, '🍄', 'head'], [/hoja|otono/, '🍂', 'head'], [/palmera|playa|tropical/, '🌴', 'head'], [/cactus/, '🌵', 'head'], [/arbol/, '🌳', 'head'],
+  // cara
+  [/bigote/, '🥸', 'face'], [/mascara|antifaz|disfraz|careta/, '🎭', 'face'], [/barba/, '🧔', 'face'],
+  [/nariz|naricita/, '👃', 'face'], [/pestanas|ojos|ojitos/, '👀', 'face'], [/lengua|sacar la lengua/, '😛', 'face'], [/beso|labios|pintalabios/, '💋', 'face'], [/corazones en los ojos|enamorad/, '😍', 'face'],
+  [/pecas|colorete/, '😊', 'face'], [/sonrisa|dientes/, '😁', 'face'], [/vendaje|tirita|curita/, '🩹', 'face'], [/mascarilla/, '😷', 'face'], [/lagrim/, '😢', 'face'], [/mofletes|carrillos/, '😊', 'face'],
+  [/antenas/, '📡', 'face'], [/buceo|bucear|snorkel|gafas de buceo/, '🤿', 'face'],
+  // mano / llevar
+  [/globo/, '🎈', 'hand'], [/paraguas|sombrilla/, '☂️', 'hand'], [/flor|ramo|tulipan|girasol/, '💐', 'hand'], [/varita|cetro/, '🪄', 'hand'], [/espada de juguete|espada/, '🗡️', 'hand'],
+  [/libro|cuento|libreta|cuaderno/, '📖', 'hand'], [/lapiz|boligrafo|pintar|pincel/, '🖍️', 'hand'], [/cohete|nave/, '🚀', 'hand'], [/avion/, '✈️', 'hand'],
+  [/helicoptero/, '🚁', 'hand'], [/coche|auto\b|carro/, '🚗', 'hand'], [/camion/, '🚚', 'hand'], [/bici|bicicleta/, '🚲', 'hand'], [/patinete|patin|skate/, '🛹', 'hand'], [/barco|velero|bote/, '⛵', 'hand'],
+  [/tren/, '🚂', 'hand'], [/guitarra/, '🎸', 'hand'], [/violin/, '🎻', 'hand'], [/trompeta/, '🎺', 'hand'], [/tambor|bateria/, '🥁', 'hand'], [/piano|teclado/, '🎹', 'hand'], [/microfono|cantar/, '🎤', 'hand'],
+  [/saxofon/, '🎷', 'hand'], [/flauta|musica|nota musical/, '🎶', 'hand'], [/camara|foto/, '📷', 'hand'], [/telefono|movil|tablet/, '📱', 'hand'], [/linterna/, '🔦', 'hand'], [/lupa|detective/, '🔍', 'hand'],
+  [/llave/, '🔑', 'hand'], [/mapa|brujula/, '🧭', 'hand'], [/telescopio|prismaticos/, '🔭', 'hand'], [/microscopio/, '🔬', 'hand'], [/tesoro|cofre/, '💰', 'hand'], [/moneda|dinero/, '🪙', 'hand'],
+  [/diamante|joya|anillo|gema|collar|pulsera/, '💎', 'hand'], [/regalo|paquete/, '🎁', 'hand'], [/tarta|pastel|cumple/, '🎂', 'hand'], [/helado de cono/, '🍦', 'hand'], [/piruleta|caramelo|chuche|golosina/, '🍭', 'hand'],
+  [/galleta/, '🍪', 'hand'], [/donut|rosquilla/, '🍩', 'hand'], [/chocolate/, '🍫', 'hand'], [/palomitas/, '🍿', 'hand'], [/hamburguesa/, '🍔', 'hand'], [/patatas fritas|patatas/, '🍟', 'hand'], [/perrito/, '🌭', 'hand'],
+  [/manzana/, '🍎', 'hand'], [/platano|banana/, '🍌', 'hand'], [/naranja/, '🍊', 'hand'], [/uva/, '🍇', 'hand'], [/limon/, '🍋', 'hand'], [/zanahoria/, '🥕', 'hand'], [/maiz/, '🌽', 'hand'], [/pina\b/, '🍍', 'hand'],
+  [/tarro|miel/, '🍯', 'hand'], [/leche|batido/, '🥛', 'hand'], [/zumo|refresco|bebida|vaso/, '🧃', 'hand'], [/taza|cafe|te\b|chocolate caliente/, '☕', 'hand'], [/bufanda/, '🧣', 'hand'], [/guante|manopla/, '🧤', 'hand'],
+  [/calcetin|calcetines/, '🧦', 'hand'], [/zapato|zapatilla|bota\b|botas/, '👟', 'hand'], [/capa\b|superheroe|superman/, '🦸', 'hand'], [/pelota|balon|futbol/, '⚽', 'hand'], [/baloncesto|basket/, '🏀', 'hand'],
+  [/tenis|raqueta/, '🎾', 'hand'], [/beisbol|bate/, '⚾', 'hand'], [/bolos/, '🎳', 'hand'], [/portero|guantes de portero/, '🥅', 'hand'], [/trofeo|copa|medalla|campeon|premio/, '🏆', 'hand'], [/diana|dardos/, '🎯', 'hand'],
+  [/dados|dado/, '🎲', 'hand'], [/ajedrez|juego/, '♟️', 'hand'], [/puzzle|rompecabezas|pieza/, '🧩', 'hand'], [/osito|peluche|muneca|juguete/, '🧸', 'hand'], [/cometa|volar/, '🪁', 'hand'], [/pompas|burbujas/, '🫧', 'hand'],
+  [/bengala|fuegos artificiales|petardo/, '🎆', 'hand'], [/confeti|fiesta|serpentina/, '🎉', 'hand'], [/vela\b|velita/, '🕯️', 'hand'], [/rayo|trueno|relampago/, '⚡', 'hand'], [/fuego|llama|hoguera/, '🔥', 'hand'],
+  [/agua|gota|lluvia/, '💧', 'hand'], [/ola\b|surf/, '🌊', 'hand'], [/imán|iman/, '🧲', 'hand'], [/bombilla|idea/, '💡', 'hand'], [/escoba/, '🧹', 'hand'], [/martillo|herramienta/, '🔨', 'hand'], [/llave inglesa|taller/, '🔧', 'hand'],
+  [/tijeras/, '✂️', 'hand'], [/regla|escuadra/, '📏', 'hand'], [/calculadora|mates|numeros/, '🧮', 'hand'], [/reloj/, '⏰', 'hand'], [/campana|timbre/, '🔔', 'hand'], [/bandera/, '🚩', 'hand'], [/corazon/, '💖', 'hand'],
+  [/amor|cariño|carino/, '💕', 'hand'], [/escudo/, '🛡️', 'hand'], [/arco\b|flecha/, '🏹', 'hand'], [/pata|huella/, '🐾', 'hand'], [/hueso/, '🦴', 'hand'], [/pez|pececito|pescado/, '🐟', 'hand'], [/pulpo/, '🐙', 'hand'],
+  [/tortuga/, '🐢', 'hand'], [/caracol/, '🐌', 'hand'], [/pollito|pollo\b/, '🐥', 'hand'], [/perro|perrito|cachorro/, '🐶', 'hand'], [/oso\b/, '🐻', 'hand'], [/panda/, '🐼', 'hand'], [/leon/, '🦁', 'hand'], [/tigre/, '🐯', 'hand'],
+  [/elefante/, '🐘', 'hand'], [/jirafa/, '🦒', 'hand'], [/mono\b|monito/, '🐵', 'hand'], [/cerdo|cerdito/, '🐷', 'hand'], [/vaca/, '🐮', 'hand'], [/caballo|poni/, '🐴', 'hand'], [/oveja|ovejita/, '🐑', 'hand'],
+  [/pinguino/, '🐧', 'hand'], [/delfin|ballena/, '🐬', 'hand'], [/tiburon/, '🦈', 'hand'], [/cangrejo/, '🦀', 'hand'], [/rana|ranita/, '🐸', 'hand'], [/mariquita/, '🐞', 'hand'], [/arana/, '🕷️', 'hand'],
+  [/buho|lechuza/, '🦉', 'hand'], [/pato|patito/, '🦆', 'hand'], [/loro|periquito/, '🦜', 'hand'], [/zorro/, '🦊', 'hand'], [/koala/, '🐨', 'hand'], [/ardilla/, '🐿️', 'hand'], [/pavo real|flamenco/, '🦩', 'hand']
 ];
+// Cosas que no queremos en un juego para niñas pequeñas (modo sin IA)
+const NOPE = /arma\b|armas|pistola|escopeta|fusil|metralleta|cuchillo|navaja|bomba|granada|sangre|muerte|muerto|matar|droga|cigarr|tabaco|alcohol|cerveza|vino\b|sexo|desnud|odio|nazi|\bpene\b|\bculo\b|mierda|puta|joder/;
+const strip = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ñ/g, 'n');
 function localWish(text){
-  const t = text.toLowerCase(), hit = LOCALW.find(x => x[0].test(t));
+  const t = strip(text.toLowerCase());
+  if (NOPE.test(t)) return {ok:false, mensaje:'Mmm, eso no lo puedo dibujar. ¡Prueba con un sombrero, un globo o un animal!'};
+  const hit = LOCALW.find(x => x[0].test(t));
   const words = t.split(/\s+/).filter(Boolean).length;
-  return {ok:true, nombre:text.charAt(0).toUpperCase() + text.slice(1, 28), slot:hit ? hit[2] : 'hand', precio:Math.min(12, 3 + words * 2), e:hit ? hit[1] : '🎁',
+  const base = hit ? 4 : 3;
+  return {ok:true, nombre:text.charAt(0).toUpperCase() + text.slice(1, 28), slot:hit ? hit[2] : 'hand', precio:Math.min(14, base + words * 2), e:hit ? hit[1] : '🎁',
     mensaje: hit ? '¡Aquí lo tienes!' : 'No tengo el dibujo a mano, pero Pipo te regala una sorpresa 🎁'};
 }
 function wishMsg(t, busy){ const m = $('wishMsg'); m.style.display = t ? '' : 'none'; m.textContent = t || ''; m.classList.toggle('busy', !!busy); }
